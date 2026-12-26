@@ -1,12 +1,6 @@
 """
-Crea (o reinicia) la base de datos database.db a partir de database.sql
- 
-Uso:
-    python db.py
- 
-Corre este script UNA SOLA VEZ para crear la base de datos, y de nuevo
-solo si quieres borrar todo y empezar de cero (te va a pedir confirmación
-si el archivo ya existe).
+Crea (o reinicia) la base de datos database.db a partir de database.sql 
+python db.py
 """
  
 import sqlite3
