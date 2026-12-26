@@ -1,0 +1,94 @@
+<!-- This is the document declaration for browsers -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"> <!-- This defines the character set for the browser, utf-8 is the most common -->
+    <title>Clínica Dental - Admin </title> <!-- This displays the name of the page in the browser tab -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="static/main.css"> <!-- css file path declaration-->
+</head>
+
+<body>
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <h1 class="logo">CLINICA DENTAL</h1>
+    </header>
+
+
+    <!-- Admin Layout -->
+    <section class="adminLogin">
+    <div class="login-card">
+
+        <section class="page-header"> 
+
+            <h1>Ingreso Administrativo</h1>
+
+        </section>
+
+        <form class="login-form" action="dashboard.html">
+
+            <div class="form-group-admin">
+                <label>Usuario</label>
+                <input type="text" placeholder="Ingrese usuario" required>
+            </div>
+
+            <div class="form-group-admin">
+                <label>Contraseña</label>
+                <input type="password" placeholder="Ingrese contraseña" required>
+            </div>
+
+            <!-- Remember + Forgot -->
+            <div class="login-options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Recordar usuario
+                </label>
+
+                <a href="#" class="forgot">¿Olvidó su contraseña?</a>
+
+            </div>
+
+            <button type="submit" class="button-login"> Iniciar Sesión </button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>CLÍNICA DENTAL</h3>
+                <p>
+                    Atención y cuidado dental de calidad para toda la familia. Nuestro equipo de profesionales está comprometido con tu salud bucal y bienestar general.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONTACTO</h3>
+                <p>📞 Teléfono: (000) 000-0000</p>
+                <p>✉️ Email: clinicadental@email.com</p>
+                <p>📍 Dirección: Dirección de la clínica</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>SÍGUENOS</h3>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>WhatsApp</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Clínica Dental. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+</body>
+
+</html>

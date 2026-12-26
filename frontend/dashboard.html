@@ -1,0 +1,278 @@
+<!-- This is the document declaration for browsers -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"> <!-- This defines the character set for the browser, utf-8 is the most common -->
+    <title>Clínica Dental - Admin </title> <!-- This displays the name of the page in the browser tab -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="static/main.css"> <!-- css file path declaration-->
+</head>
+
+<body>
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        <h1 class="logo">CLINICA DENTAL</h1>
+    </header>
+
+    <section class="navigation-bar">
+
+        <nav class="nav">
+            <a href="dashboard.html" class="nav-admin"> Panel Administrativo </a>
+            <a href="#" class="nav-logout"> Cerrar Sesión </a>
+        </nav>
+
+    </section>
+
+
+<!-- Dashboard -->
+<section class="dashboard">
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-header">
+            <h1>Panel Administrativo</h1>
+            <p>Bienvenido al sistema de gestión de la Clínica Dental</p>
+        </div>
+
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+
+
+            <!-- =========================
+                 PACIENTES
+            ========================== -->
+
+            <div class="dashboard-card patients-card">
+
+                <div class="dashboard-card-top">
+
+                    <div class="dashboard-icon">
+                        🦷
+                    </div>
+
+                    <div class="dashboard-card-content">
+                        <h2>Pacientes</h2>
+                        <p>Gestión de pacientes y procedimientos.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-menu-container">
+
+                    <button
+                        type="button"
+                        class="dashboard-button patients-button menu-toggle">
+                        Administrar
+                        <span class="arrow">▼</span>
+                    </button>
+
+
+                    <div class="dashboard-dropdown">
+
+                        <a href="registroPacientes.html">
+                            👥 Ver pacientes
+                        </a>
+
+                        <a href="agregarPaciente.html">
+                            ＋ Agregar paciente
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 ALUMNOS
+            ========================== -->
+
+            <div class="dashboard-card students-card">
+
+                <div class="dashboard-card-top">
+
+                    <div class="dashboard-icon">
+                        🎓
+                    </div>
+
+                    <div class="dashboard-card-content">
+                        <h2>Alumnos</h2>
+                        <p>Gestión de alumnos y cursos.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-menu-container">
+
+                    <button
+                        type="button"
+                        class="dashboard-button students-button menu-toggle">
+                        Administrar
+                        <span class="arrow">▼</span>
+                    </button>
+
+
+                    <div class="dashboard-dropdown">
+
+                        <a href="registroAlumnos.html">
+                            🎓 Ver alumnos
+                        </a>
+
+                        <a href="agregarAlumno.html">
+                            ＋ Agregar alumno
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PROCEDIMIENTOS
+            ========================== -->
+
+            <div class="dashboard-card patients-card">
+
+                <div class="dashboard-card-top">
+
+                    <div class="dashboard-icon">
+                        📋
+                    </div>
+
+                    <div class="dashboard-card-content">
+                        <h2>Procedimientos</h2>
+                        <p>Consulta y administración de procedimientos.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-menu-container">
+
+                    <button
+                        type="button"
+                        class="dashboard-button patients-button menu-toggle">
+                        Administrar
+                        <span class="arrow">▼</span>
+                    </button>
+
+
+                    <div class="dashboard-dropdown">
+
+                        <a href="registroProcedimientos.html">
+                            📋 Ver procedimientos
+                        </a>
+
+                        <a href="agregarProcedimiento.html">
+                            ＋ Agregar procedimiento
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 CURSOS
+            ========================== -->
+
+            <div class="dashboard-card students-card">
+
+                <div class="dashboard-card-top">
+
+                    <div class="dashboard-icon">
+                        📚
+                    </div>
+
+                    <div class="dashboard-card-content">
+                        <h2>Cursos</h2>
+                        <p>Consulta y administración de cursos.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-menu-container">
+
+                    <button
+                        type="button"
+                        class="dashboard-button students-button menu-toggle">
+                        Administrar
+                        <span class="arrow">▼</span>
+                    </button>
+
+
+                    <div class="dashboard-dropdown">
+
+                        <a href="registroCursos.html">
+                            📚 Ver cursos
+                        </a>
+
+                        <a href="agregarCurso.html">
+                            ＋ Agregar curso
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>CLÍNICA DENTAL</h3>
+                <p>
+                    Atención y cuidado dental de calidad para toda la familia. Nuestro equipo de profesionales está comprometido con tu salud bucal y bienestar general.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONTACTO</h3>
+                <p>📞 Teléfono: (000) 000-0000</p>
+                <p>✉️ Email: clinicadental@email.com</p>
+                <p>📍 Dirección: Dirección de la clínica</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>SÍGUENOS</h3>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>WhatsApp</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Clínica Dental. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+
+<script src="static/dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!-- This is the document declaration for browsers -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"> <!-- This defines the character set for the browser, utf-8 is the most common -->
+    <title>Clínica Dental - Registro de Pacientes</title> <!-- This displays the name of the page in the browser tab -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="static/main.css"> <!-- css file path declaration-->
+</head>
+
+<body>
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        
+        <h1 class="logo">CLINICA DENTAL</h1>
+    
+    </header>
+
+    <section class="navigation-bar">
+
+        <nav class="nav">
+            <a href="dashboard.html" class="nav-admin"> Panel Administrativo </a>
+            <a href="#" class="nav-logout"> Cerrar Sesión </a>
+        </nav>
+
+    </section>
+
+
+    <section class="mainMenu patients-section">
+        <div class="menu-card">
+
+            <section class="page-header">
+
+                <h1>Base de datos de Pacientes</h1>
+
+                <div class="actions">
+
+                    <!-- SEARCH -->
+                    <input type="text" id="searchInput" placeholder="Buscar ...">
+                    <button class="btn"> &#x1F50D; </button>
+                
+                    <a href="agregarPaciente.html" class="btn" type="submit">+ Agregar Paciente</a>
+
+                </div>
+
+            </section>
+
+
+            <!-- TABLE -->
+            <section class="bookings-section">
+
+                <table id="bookingsTable">
+
+                    <thead>
+                        <tr>
+                            <th>Nombres</th>
+                            <th>Apellidos</th>
+                            <th>DNI</th>
+                            <th>Ciudad</th>
+                            <th>Correo Electrónico</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <!-- This is for the backend to bring data from booking form to this dashboard -->
+                            <td><span id="nombres">Dayana</span></td>
+                            <td><span id="apellidos">Gamba</span></td>  
+                            <td><span id="dni">206444888</span></td>  
+                            <td><span id="ciudad">La Plata</span></td>  
+                            <td><span id="correo">dayana.gamba@example.com</span></td>  
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>CLÍNICA DENTAL</h3>
+                <p>
+                    Atención y cuidado dental de calidad para toda la familia. Nuestro equipo de profesionales está comprometido con tu salud bucal y bienestar general.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONTACTO</h3>
+                <p>📞 Teléfono: (000) 000-0000</p>
+                <p>✉️ Email: clinicadental@email.com</p>
+                <p>📍 Dirección: Dirección de la clínica</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>SÍGUENOS</h3>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>WhatsApp</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Clínica Dental. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+</body>
+
+</html>

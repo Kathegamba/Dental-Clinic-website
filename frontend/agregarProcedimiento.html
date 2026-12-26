@@ -1,0 +1,103 @@
+<!-- This is the document declaration for browsers -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"> <!-- This defines the character set for the browser, utf-8 is the most common -->
+    <title>Clínica Dental - Agregar Procedimiento</title> <!-- This displays the name of the page in the browser tab -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="static/main.css"> <!-- css file path declaration-->
+</head>
+
+<body>
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+       
+        <h1 class="logo">CLINICA DENTAL</h1>
+
+    </header>
+
+    <section class="navigation-bar">
+
+        <nav class="nav">
+            <a href="dashboard.html" class="nav-admin"> Panel Administrativo </a>
+            <a href="#" class="nav-logout"> Cerrar Sesión </a>
+        </nav>
+
+    </section>
+
+
+    <section class="mainMenu patients-section">
+        <div class="menu-card">
+
+            <section class="page-header">
+
+                <h1>Agregar Procedimiento</h1>
+
+            </section>
+
+            <form class="add-procedure-form">
+
+                <div class="form-group-admin">
+
+                    <label for="procedureName">Nombre del Procedimiento:</label>
+                    <input type="text" id="nameProcedure" name="nameProcedure" required>
+
+                </div>
+
+                <div class="form-group-admin">
+
+                    <label for="description">Descripción:</label>
+                    <input type="text" id="description" name="description" required>
+
+                </div>
+
+                <div class="form-group-admin">
+
+                    <label for="cost">Costo:</label>
+                    <input type="text" id="cost" name="cost" required>
+
+                </div>
+
+                <button type="submit" class="button-submit">Agregar Procedimiento</button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>CLÍNICA DENTAL</h3>
+                <p>
+                    Atención y cuidado dental de calidad para toda la familia. Nuestro equipo de profesionales está comprometido con tu salud bucal y bienestar general.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONTACTO</h3>
+                <p>📞 Teléfono: (000) 000-0000</p>
+                <p>✉️ Email: clinicadental@email.com</p>
+                <p>📍 Dirección: Dirección de la clínica</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>SÍGUENOS</h3>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>WhatsApp</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Clínica Dental. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+</body>
+
+</html>

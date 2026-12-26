@@ -1,0 +1,191 @@
+<!-- This is the document declaration for browsers -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"> <!-- This defines the character set for the browser, utf-8 is the most common -->
+    <title>Clínica Dental - Registro de Pacientes</title> <!-- This displays the name of the page in the browser tab -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="static/main.css"> <!-- css file path declaration-->
+</head>
+
+<body>
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+        
+        <h1 class="logo">CLINICA DENTAL</h1>
+    
+    </header>
+
+    <section class="navigation-bar">
+
+        <nav class="nav">
+            <a href="dashboard.html" class="nav-admin"> Panel Administrativo </a>
+            <a href="#" class="nav-logout"> Cerrar Sesión </a>
+        </nav>
+
+    </section>
+    
+
+    <section class="mainMenu students-section">
+        <div class="menu-card-students">
+
+            <section class="page-header">
+
+                <h1>Base de datos de Alumnos</h1>
+            
+
+                <div class="actions">
+
+                    <!-- SEARCH -->
+                    <input type="text" id="searchInput" placeholder="Buscar ...">
+                    <button class="btn"> &#x1F50D; </button>
+                
+                    <a href="agregarAlumno.html" class="btn" type="submit">+ Agregar Alumno</a>
+
+                </div>
+
+            </section>
+
+
+            <!-- TABLE -->
+            <section class="alumnos-section">
+
+                <table id="alumnosTable">
+
+                    <thead>
+                        <tr>
+                            <th>Nombres</th>
+                            <th>Apellidos</th>
+                            <th>DNI</th>
+                            <th>Ciudad</th>
+                            <th>Correo Electrónico</th>
+                        </tr>
+                    </thead>
+
+                    <!-- id "tablaAlumnosBody", se insertan filas con JavaScript-->
+                    <tbody id="tablaAlumnosBody">
+                        <tr>
+                            <!-- This is for the backend to bring data from booking form to this dashboard -->
+                            <td colspan="6">Cargando alumnos...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>CLÍNICA DENTAL</h3>
+                <p>
+                    Atención y cuidado dental de calidad para toda la familia. Nuestro equipo de profesionales está comprometido con tu salud bucal y bienestar general.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONTACTO</h3>
+                <p>📞 Teléfono: (000) 000-0000</p>
+                <p>✉️ Email: clinicadental@email.com</p>
+                <p>📍 Dirección: Dirección de la clínica</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>SÍGUENOS</h3>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>WhatsApp</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Clínica Dental. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+
+<script>
+    const API_URL = "http://localhost:5000/api/alumnos"; // URL of the API endpoint
+    let alumnosCache = []; // guardamos la última lista traída, para poder filtrarla sin volver a pedirla
+
+    async function cargarAlumnos() {
+        const tbody = document.getElementById("tablaAlumnosBody");
+        try {
+            const respuesta = await fetch(API_URL);
+            alumnosCache = await respuesta.json();
+            renderizarTabla(alumnosCache);
+        } catch (error) {
+            tbody.innerHTML = `<tr><td colspan="6">Error al cargar los alumnos: ${error.message}</td></tr>`;
+        }
+    }
+
+    function renderizarTabla(alumnos) {
+        const tbody = document.getElementById("tablaAlumnosBody");
+
+        if (alumnos.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6">No hay alumnos registrados.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = alumnos.map(a => `
+            <tr>
+                <td>${a.nombres}</td>
+                <td>${a.apellidos}</td>
+                <td>${a.dni}</td>
+                <td>${a.ciudad}</td>
+                <td>${a.email}</td>
+                <td>
+                    <button class="btn-actions" onclick="editarAlumno(${a.id})">Editar</button>
+                    <button class="btn-actions" onclick="eliminarAlumno(${a.id})">Eliminar</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async function eliminarAlumno(id) {
+        if (!confirm("¿Seguro que quieres eliminar este alumno?")) return;
+
+        try {
+            const respuesta = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+            if (respuesta.ok) {
+                alert("Alumno eliminado correctamente.");
+                cargarAlumnos(); // recargar la lista de alumnos
+            } else {
+                const errorData = await respuesta.json();
+                alert(`Error al eliminar el alumno: ${errorData.message}`);
+            }
+        } catch (error) {
+            alert(`Error al eliminar el alumno: ${error.message}`);
+        }
+    }
+
+    // PENDIENTE FUNCION DE COMO EDITAR AL ALUMNO.
+
+    // Filtro para buscar alumnos en la tabla
+    document.getElementById("searchInput").addEventListener("input", (evento) => {
+        const texto = evento.target.value.toLowerCase();
+        const alumnosFiltrados = alumnosCache.filter(a =>
+            a.nombres.toLowerCase().includes(texto) ||
+            a.apellidos.toLowerCase().includes(texto) ||
+            a.dni.toLowerCase().includes(texto) ||
+            a.ciudad.toLowerCase().includes(texto) ||
+            a.email.toLowerCase().includes(texto)
+        );
+        renderizarTabla(alumnosFiltrados);
+    });
+
+    cargarAlumnos(); // Cargar alumnos al iniciar la página
+
+</script>
+
+</body>
+
+</html>

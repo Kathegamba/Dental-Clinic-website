@@ -1,0 +1,1181 @@
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   COLOR VARIABLES
+   ========================================================= */
+
+:root {
+    /* Patients / Clinic */
+    --primary-blue: #163f96;
+    --primary-blue-dark: #0f2f75;
+
+    /* Students / Academic */
+    --student-teal: #126782;
+    --student-teal-dark: #0d4f65;
+
+    /* General */
+    --background-gray: #f1f2f4;
+    --light-gray: #d3d3d3;
+    --border-gray: #d9d9d9;
+    --text-dark: #222222;
+    --text-gray: #777777;
+
+    --white: #ffffff;
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text-dark);
+    background-color: var(--white);
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.mainMenu,
+.adminLogin {
+    flex: 1;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+    background-color: var(--white);
+    padding: 18px 40px;
+}
+
+.header h1 {
+    font-family: Copperplate, Papyrus, fantasy;
+    font-size: 35px;
+    font-weight: 700;
+    color: #000080;
+}
+
+.logo {
+    text-align: right;
+    margin-top: 10px;
+}
+
+
+/* =========================================================
+   NAVIGATION BAR
+   ========================================================= */
+
+.navigation-bar {
+    background-color: #e7e9ed;
+    padding: 20px 35px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.nav a {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+
+    padding: 10px 18px;
+    border-radius: 9px;
+
+    transition: all 0.25s ease;
+}
+
+
+/* Panel Administrativo */
+
+.nav-admin {
+    background-color: var(--primary-blue);
+    color: var(--white);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-admin:hover {
+    background-color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Cerrar Sesión */
+
+.nav-logout {
+    background-color: var(--white);
+    color: var(--primary-blue);
+
+    border: 1px solid var(--primary-blue);
+}
+
+.nav-logout:hover {
+    background-color: #f1f4fa;
+    color: var(--primary-blue-dark);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.mainMenu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--white);
+    padding-bottom: 20px;
+}
+
+.menu-card {
+    width: 800px;
+    padding: 35px;
+    margin-top: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    background-color: var(--background-gray);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--primary-blue);
+    transition: 0.3s ease;
+}
+
+.menu-card-students{
+    width: 800px;
+    padding: 35px;
+    margin-top: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    background-color: var(--background-gray);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--student-teal);
+    transition: 0.3s ease;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #102b7a;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: var(--text-gray);
+}
+
+
+/* =========================================================
+   FORM LAYOUT
+   ========================================================= */
+
+/* Used by Add Patient and similar forms */
+.add-patient-form,
+.add-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.form-group input {
+    height: 45px;
+    border: 1px solid var(--border-gray);
+    border-radius: 10px;
+    padding: 0 15px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 10px rgba(30, 63, 149, 0.25);
+}
+
+
+/* Full-width form elements */
+
+.full-width {
+    grid-column: 1 / 3;
+}
+
+
+/* =========================================================
+   FORM SUBMIT BUTTON
+   ========================================================= */
+
+.btn-submit {
+    grid-column: 1 / 3;
+    height: 50px;
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SECTION COLORS
+   ========================================================= */
+
+/* -------------------------
+   PATIENTS / CLINIC
+   ------------------------- */
+
+.patients-section .page-header h1 {
+    color: var(--primary-blue);
+}
+
+.patients-section .form-group input:focus,
+.patients-section .form-group-admin input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 10px rgba(22, 63, 150, 0.25);
+}
+
+.patients-section .btn-submit,
+.patients-section .button-submit {
+    background-color: var(--primary-blue);
+}
+
+.patients-section .btn-submit:hover,
+.patients-section .button-submit:hover {
+    background-color: var(--primary-blue-dark);
+}
+
+
+/* -------------------------
+   STUDENTS / ACADEMIC
+   ------------------------- */
+
+.students-section .page-header h1 {
+    color: var(--student-teal);
+}
+
+.students-section .form-group input:focus,
+.students-section .form-group-admin input:focus {
+    border-color: var(--student-teal);
+    box-shadow: 0 0 10px rgba(18, 103, 130, 0.25);
+}
+
+.students-section .btn-submit,
+.students-section .button-submit {
+    background-color: var(--student-teal);
+}
+
+.students-section .btn-submit:hover,
+.students-section .button-submit:hover {
+    background-color: var(--student-teal-dark);
+}
+
+
+/* =========================================================
+   ADMIN LOGIN
+   ========================================================= */
+
+.adminLogin {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--white);
+}
+
+.login-card {
+    width: 800px;
+    padding: 35px;
+    margin-top: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    background-color: var(--background-gray);
+}
+
+.form-group-admin {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-admin label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.form-group-admin input {
+    height: 45px;
+    border: 1px solid var(--border-gray);
+    border-radius: 10px;
+    padding: 0 15px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.form-group-admin input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 10px rgba(30, 63, 149, 0.25);
+}
+
+.form-group-admin + .form-group-admin {
+    margin-top: 15px;
+}
+
+
+/* Login options */
+
+.login-options {
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+
+/* Login button */
+
+.button-login {
+    height: 50px;
+    width: 30%;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-login:hover {
+    background-color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   ADD COURSE / ADD PROCEDURE BUTTON
+   ========================================================= */
+
+.button-submit {
+    margin-top: 20px;
+    width: 30%;
+    height: 50px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-submit:hover {
+    background-color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.button-actions {
+    margin-top: 15px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-actions {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 5px;
+    transition: 0.3s ease;
+}
+
+.btn-actions:hover {
+    background-color: var(--primary-blue-dark);
+}
+
+
+/* =========================================================
+   MAIN MENU BUTTONS
+   ========================================================= */
+
+.buttons-Menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-menu-pacientes,
+.btn-menu-alumnos {
+    display: inline-block;
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    min-width: 220px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Patients menu */
+
+.btn-menu-pacientes {
+    background-color: var(--primary-blue);
+}
+
+.btn-menu-pacientes:hover {
+    background-color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+
+/* Students menu */
+
+.btn-menu-alumnos {
+    background-color: var(--student-teal);
+}
+
+.btn-menu-alumnos:hover {
+    background-color: var(--student-teal-dark);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SEARCH / ACTIONS
+   ========================================================= */
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.actions input {
+    height: 42px;
+    width: 280px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 15px;
+}
+
+.actions input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 8px rgba(22, 63, 150, 0.18);
+}
+
+
+/* Search/add buttons */
+
+.actions .btn {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.actions .btn:hover {
+    background-color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+
+/* Students search/add buttons */
+
+.students-section .actions .btn {
+    background-color: var(--student-teal);
+}
+
+.students-section .actions .btn:hover {
+    background-color: var(--student-teal-dark);
+}
+
+.students-section .actions input:focus {
+    border-color: var(--student-teal);
+    box-shadow: 0 0 8px rgba(18, 103, 130, 0.18);
+}
+
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 15px;
+}
+
+table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    color: #333;
+}
+
+table tbody tr:hover {
+    background-color: #f5f7fc;
+}
+
+
+/* Students tables */
+
+.students-section table th {
+    background-color: var(--student-teal);
+}
+
+.students-section table tbody tr:hover {
+    background-color: #f1f8fa;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    background-color: #e7e9ed;
+    color: #222;
+    margin-top: auto;
+    padding: 40px 50px 20px;
+}
+
+
+/* Footer columns */
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 50px;
+}
+
+
+/* Individual columns */
+
+.footer-column h3 {
+    color: var(--primary-blue);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-column p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 6px 0;
+    color: #555;
+}
+
+
+/* Footer social links */
+
+.footer-column a {
+    color: #555;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: var(--primary-blue);
+}
+
+
+/* Bottom section */
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding-top: 15px;
+
+    border-top: 1px solid #cfd2d6;
+
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    color: #777;
+    margin: 0;
+}
+
+
+/* =========================================================
+   ADMIN DASHBOARD
+   ========================================================= */
+
+.dashboard {
+    flex: 1;
+    background-color: var(--white);
+    padding: 45px 20px 60px;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   DASHBOARD HEADER
+   ========================================================= */
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+    color: var(--primary-blue);
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: var(--text-gray);
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   DASHBOARD CARDS
+   ========================================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.dashboard-card {
+    position: relative;
+    z-index: 1;
+    background-color: var(--background-gray);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--primary-blue);
+    transition: 0.3s ease;
+}
+
+.dashboard-card:has(.dashboard-menu-container.open) {
+    z-index: 20;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.11);
+}
+
+
+/* Students */
+
+.dashboard-card.students-card {
+    border-top-color: var(--student-teal);
+}
+
+
+/* =========================================================
+   CARD TOP SECTION
+   ========================================================= */
+
+.dashboard-card-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* =========================================================
+   DASHBOARD ICON
+   ========================================================= */
+
+.dashboard-icon {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background-color: #e4eaf8;
+
+    font-size: 25px;
+}
+
+.students-card .dashboard-icon {
+    background-color: #e0f0f4;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.dashboard-card-content h2 {
+    color: var(--primary-blue);
+
+    font-size: 22px;
+
+    margin-bottom: 8px;
+}
+
+.students-card .dashboard-card-content h2 {
+    color: var(--student-teal);
+}
+
+.dashboard-card-content p {
+    color: var(--text-gray);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   DROPDOWN CONTAINER
+   ========================================================= */
+
+.dashboard-menu-container {
+    position: relative;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   MAIN DASHBOARD BUTTON
+   ========================================================= */
+
+.dashboard-button {
+    width: 100%;
+
+    padding: 11px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    color: var(--white);
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+/* Patients button */
+
+.patients-button {
+    background-color: var(--primary-blue);
+}
+
+.patients-button:hover {
+    background-color: var(--primary-blue-dark);
+}
+
+
+/* Students button */
+
+.students-button {
+    background-color: var(--student-teal);
+}
+
+.students-button:hover {
+    background-color: var(--student-teal-dark);
+}
+
+
+/* =========================================================
+   ARROW
+   ========================================================= */
+
+.arrow {
+    font-size: 10px;
+
+    transition: transform 0.25s ease;
+}
+
+
+/* Rotate arrow when menu is open */
+
+.dashboard-menu-container.open .arrow {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   DROPDOWN MENU
+   ========================================================= */
+
+.dashboard-dropdown {
+    position: absolute;
+    z-index: 30;
+
+    left: 0;
+    right: 0;
+
+    top: calc(100% + 8px);
+
+    background-color: var(--white);
+
+    border-radius: 10px;
+
+    padding: 7px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.15);
+
+    border: 1px solid #e2e2e2;
+
+    z-index: 10;
+
+    /* Hidden by default */
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-5px);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+
+/* Open dropdown */
+
+.dashboard-menu-container.open .dashboard-dropdown {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   DROPDOWN LINKS
+   ========================================================= */
+
+.dashboard-dropdown a {
+    display: block;
+
+    padding: 11px 13px;
+
+    border-radius: 7px;
+
+    color: #333;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+
+/* Patients hover */
+
+.patients-card .dashboard-dropdown a:hover {
+    background-color: #eef2fb;
+
+    color: var(--primary-blue);
+}
+
+
+/* Students hover */
+
+.students-card .dashboard-dropdown a:hover {
+    background-color: #edf7f9;
+
+    color: var(--student-teal);
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+
+.quick-actions {
+    margin-top: 45px;
+
+    background-color: var(--background-gray);
+
+    border-radius: 16px;
+
+    padding: 30px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.quick-actions h2 {
+    text-align: center;
+
+    color: var(--text-dark);
+
+    font-size: 22px;
+
+    margin-bottom: 25px;
+}
+
+.quick-actions-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.quick-button {
+    display: block;
+
+    padding: 13px 15px;
+
+    border-radius: 8px;
+
+    color: var(--white);
+
+    text-decoration: none;
+
+    text-align: center;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: 0.3s ease;
+}
+
+.quick-button:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    /* Header */
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+
+    /* Navigation */
+
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav a {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+    }
+
+
+    /* Main cards */
+
+    .menu-card,
+    .login-card {
+        width: 90%;
+        padding: 25px;
+    }
+
+
+    /* Forms */
+
+    .add-patient-form,
+    .add-form {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width,
+    .btn-submit {
+        grid-column: 1;
+    }
+
+
+    /* Main menu buttons */
+
+    .buttons-Menu {
+        flex-direction: column;
+    }
+
+    .btn-menu-pacientes,
+    .btn-menu-alumnos {
+        width: 100%;
+    }
+
+
+    /* Search */
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions input {
+        width: 100%;
+    }
+
+    .actions .btn {
+        width: 100%;
+    }
+
+
+    /* Tables */
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+
+    /* Footer */
+
+    .footer {
+        padding: 30px 20px 15px;
+        border-top: 4px solid var(--primary-blue);
+    }
+
+    .footer-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    text-align: center;
+    }
+
+    .footer-column h3 {
+        margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+        margin-top: 20px;
+    }
+
+    .dashboard {
+    padding: 30px 15px 40px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+
+}
+
